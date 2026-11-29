@@ -252,6 +252,7 @@ try {
     "components",
     "lib",
     "public",
+    "docs/images/dashboard.png",
     "proxy.ts",
     "next.config.ts",
     "next-env.d.ts",

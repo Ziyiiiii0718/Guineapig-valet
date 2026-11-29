@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fredoka, Noto_Sans_SC, Nunito } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import { LandingFooter } from "@/components/landing/landing-footer";
 import { MainNav } from "@/components/main-nav";
 import { PageContainer } from "@/components/ui/page-container";
 import { getPublicEnvStatus } from "@/lib/env";
@@ -72,13 +73,16 @@ export default async function RootLayout({
         </main>
         {!user ? (
           <footer className="app-footer">
-            <Link href="/" className="link-primary">
-              PiggieVault
-            </Link>{" "}
-            has authenticated pet profiles, private avatars, photo upload,
-            gallery browsing, private albums, weight tracking, and private
-            health records live, with private AI photo suggestions kept under
-            human review.
+            <div className="app-footer-copy">
+              <Link href="/" className="link-primary">
+                PiggieVault
+              </Link>{" "}
+              has authenticated pet profiles, private avatars, photo upload,
+              gallery browsing, private albums, weight tracking, and private
+              health records live, with private AI photo suggestions kept under
+              human review.
+            </div>
+            <LandingFooter />
           </footer>
         ) : null}
       </body>
