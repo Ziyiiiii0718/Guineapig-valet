@@ -1,289 +1,84 @@
 # PiggieVault
 
-PiggieVault is a portfolio-quality full-stack and AI project for private guinea pig photo albums and pet-care tracking. The current repository includes authenticated pet and care features plus the Phase 6 foundation for owner-scoped AI reference photos and private image embeddings.
-
-## Live Demo
-
-[PiggieVault - Live Website](https://guineapig-valet.vercel.app/)
-
-## Current Development Status
-
-Implemented:
-
-- Next.js App Router application foundation.
-- React and strict TypeScript configuration.
-- Tailwind CSS setup.
-- Landing page, login page, registration page, and protected dashboard structure.
-- Supabase browser and server client helpers.
-- Server-side authentication actions for login, registration, and logout.
-- Authenticated guinea pig profile CRUD at `/pets`.
-- Private pet profile-avatar upload, replacement, removal, signed rendering, and fallback initials.
-- Private general-photo upload at `/photos/upload` with direct browser uploads to Supabase Storage and PostgreSQL metadata inserts, including browser-side HEIC/HEIF-to-JPEG import conversion.
-- Private photo gallery at `/photos` with chronological month grouping, newest/oldest sorting, and pagination.
-- Private photo detail pages with editable user-facing names, signed image display, original-file metadata, honest AI status, and safe deletion.
-- Dashboard pet summary backed by real private pet data.
-- Dashboard recent-photo previews and entry points for gallery browsing and upload.
-- Custom private albums with create/edit/delete, automatic covers, paginated existing-photo selection, many-to-many membership, and photo-detail membership management.
-- Dashboard album previews and Albums navigation.
-- Private per-pet weight tracking with calendar-date history, latest-change summaries, editing, deletion, and responsive Recharts trends.
-- Private per-pet health history with controlled categories, calendar dates, editing, deletion, filters, pagination, and recent summaries.
-- Owner-scoped AI reference-photo relationships that reuse existing private gallery objects, with multi-select management, status, retry, and safe removal.
-- A separate authenticated FastAPI service that creates normalized 512-dimensional OpenCLIP image embeddings from server-authorized JPEG/PNG/WEBP bytes without storing raw images.
-- Server-side pet validation, ownership checks, and age display helpers.
-- Server-side photo upload request validation, owner-scoped Storage paths, MIME/type/size/batch limits, EXIF date fallback, HEIC/HEIF original filename preservation, and best-effort Storage cleanup.
-- Environment-variable validation and missing-configuration messaging.
-- First-round visual foundation with centralized design tokens and small reusable UI components.
-- Initial PostgreSQL schema and Row Level Security migration.
-- Private `pet-avatars` Supabase Storage bucket and ownership-scoped Storage policies.
-- Private `user-photos` Supabase Storage bucket and ownership-scoped Storage policies.
-- Real Supabase project link and initial remote migration verification.
-- Vercel production deployment.
-- Tests for environment validation, auth form validation, pet validation, pet age calculation, pet avatar behavior, photo upload validation/metadata helpers, and photo gallery date/sort/pagination helpers.
-- Architecture, security, database, roadmap, decision, and learning documentation.
-
-Planned but not implemented yet:
-
-- Pet-photo classification.
-- AI review queue.
-
-## Main Features
-
-PiggieVault is intended to eventually support:
-
-- User registration and login.
-- Private guinea pig profiles.
-- Private photo uploads.
-- Private chronological photo timelines.
-- Future custom photo albums.
-- Weight and health history.
-- Reference photos for each pet.
-- Private AI reference-photo embeddings.
-- Future image classification and manual review.
-- Manual review and correction for uncertain AI predictions.
-
-## Technology Stack
-
-- Next.js App Router
-- React
-- TypeScript
-- Tailwind CSS
-- pnpm
-- Supabase Auth
-- Supabase PostgreSQL
-- Supabase Storage
-- PostgreSQL Row Level Security
-- Vitest
-- Python/FastAPI AI service
-
-## Architecture Summary
-
-Current flow:
-
-```text
-Browser
--> Next.js App Router
--> Supabase Auth
--> PostgreSQL with Row Level Security
-```
-
-AI reference-embedding flow:
-
-```text
-Browser
--> authenticated Next.js Server Action
--> owner-scoped private Storage download
--> authenticated FastAPI service
--> normalized embedding
--> owner-scoped pgvector reference row
-```
-
-The web application owns authentication, authorization, user flows, and Supabase access. The FastAPI service receives only authorized image bytes plus a server-only shared credential; it has no Supabase key and accepts no remote image URLs. Classification remains a later phase, and the core app keeps working when the AI service is unavailable.
-
-## Repository Structure
+**A private photo album and care tracker for guinea pigs.** Organize photos, track each pet’s care, and use optional AI suggestions to help label photos by pet.
 
-```text
-app/                         Next.js routes, layout, auth actions
-components/                  Reusable UI components
-lib/                         Environment, validation, Supabase, and AI boundary types
-ai-service/                  Separate FastAPI/OpenCLIP embedding service
-supabase/migrations/         SQL schema and RLS policies
-docs/                        Architecture, database, security, roadmap, decisions
-docs/learning/               Interview-focused learning documents
-tests/                       Vitest tests
-Project Requirement.docx     Original requirements document
-```
+[**Live Demo**](https://piggievault-demo.vercel.app) · [Architecture](docs/ARCHITECTURE.md) · [Security model](docs/SECURITY_MODEL.md)
 
-## Prerequisites
+[![Release CI](https://github.com/Ziyiiiii0718/Guineapig-valet/actions/workflows/ci.yml/badge.svg?branch=dev%2Fpiggievault-v1-finalization)](https://github.com/Ziyiiiii0718/Guineapig-valet/actions/runs/42877979133)
 
-- Node.js compatible with the installed Next.js version.
-- pnpm.
-- A Supabase project for real authentication and database testing.
+> **Demo access:** The landing page is public. Interactive access requires reviewer credentials. The V1.0 portfolio deployment runs on Vercel against an isolated Supabase project with fictional pets, generated images, and synthetic accounts. AI inference is not deployed in the demo. Manual photo labeling is available.
 
-## Local Setup
+## Product preview
 
-```bash
-pnpm install
-cp .env.example .env.local
-pnpm dev
-```
+![PiggieVault dashboard showing Clover and Juniper, recent photos, and care shortcuts](docs/images/dashboard.png)
 
-Then add real Supabase values to `.env.local`.
+_The dashboard brings pet profiles, recent photos, and care activity into one view._
 
-To run the optional local embedding service, follow [the AI service setup](ai-service/README.md) and add matching server-only `AI_SERVICE_URL` and `AI_SERVICE_TOKEN` values to `.env.local`.
+- [Private album](docs/images/private-album.png) — “November at Home” groups three generated photos from the private gallery.
+- [Pet profile](docs/images/pet-profile.png) — Clover’s overview shows a weight trend and dated health records.
 
-## Environment Variables
+## Key features
 
-Browser-safe:
+- **Private photo gallery.** Upload JPEG, PNG, or WebP images, convert HEIC/HEIF in the browser, and browse or rename photos in a chronological gallery.
+- **Pet profiles and care.** Manage avatars, chart weight trends, and record dated health events with categories and notes.
+- **Albums.** Organize the same stored photo into multiple albums through database memberships.
+- **Human-in-the-loop review.** When inference is configured, the app suggests one or more pet identities or abstains with Unknown. Owners can confirm, correct, or skip a suggestion, or label photos manually. Machine suggestions and final human labels are stored separately.
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+## Architecture
 
-Never commit real credentials.
-The code also accepts legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` as a fallback for existing local setups. New setup should use `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+| Layer              | Stack and responsibility                                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Web                | Next.js App Router, React, TypeScript, Tailwind CSS, and Recharts. Server Actions validate input and use the current user’s session for mutations.                                   |
+| Auth and data      | Supabase Auth and PostgreSQL. Row Level Security (RLS) enforces owner-scoped access, and composite foreign keys keep related records under the same owner.                           |
+| Media              | Private Supabase Storage buckets. The browser uploads directly using scoped signed requests. The server issues short-lived read URLs after checking ownership.                       |
+| Optional inference | A separate Python/FastAPI service runs OpenCLIP. It receives authorized image bytes through a server-authenticated request, holds no Supabase credentials, and returns an embedding. |
 
-Server-only AI connection values:
+With the service configured, OpenCLIP `ViT-B-32-quickgelu` produces a normalized 512-dimensional embedding. Reference embeddings live in PostgreSQL with pgvector. Next.js compares a photo with the owner’s compatible references using cosine similarity, aggregates the best reference scores per pet, and applies versioned thresholds before presenting a suggestion for review. See the [embedding service](ai-service/README.md) and [classification design](docs/learning/18-ai-photo-classification-and-review.md).
 
-- `AI_SERVICE_URL`
-- `AI_SERVICE_TOKEN`
+## Machine learning experiments
 
-Do not put Supabase secret keys, service-role keys, or the AI service token in `NEXT_PUBLIC_` variables. The AI service does not receive Supabase credentials.
+Four offline experiments compared full-image and cropped OpenCLIP, HSV and Lab coat-color features, and logistic regression on frozen features. The [experiment reports](docs/ml-experiments/README.md) document the frozen splits, capture-session grouping, and failure analysis.
 
-## Supabase Setup
+| Method                                  | Correct identity ranked first | Correct final single-pet decision |
+| --------------------------------------- | ----------------------------: | --------------------------------: |
+| Full-image OpenCLIP                     |                           5/9 |                               2/9 |
+| Cropped OpenCLIP                        |                           7/9 |                               2/9 |
+| Cropped Lab prototype                   |                           8/9 |                                 — |
+| Logistic regression on cropped OpenCLIP |                           8/9 |                                 — |
 
-1. Create a Supabase project.
-2. Copy the Project URL into `NEXT_PUBLIC_SUPABASE_URL`.
-3. Copy the client-safe Publishable key into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-4. Check that email/password authentication is enabled.
-5. Configure the local redirect URL: `http://localhost:3000/auth/callback`.
-6. Apply the migrations in `supabase/migrations/`.
-7. Confirm the private `pet-avatars` and `user-photos` buckets and Storage policies exist.
+All rows refer to the same nine single-pet **development** images. Cropping improved ranking while the thresholded decision still overpredicted multiple pets. Lab and logistic regression were evaluated for identity ranking only in this comparison. The held-out set has no inference results, so these observations do not establish generalization or deployment accuracy.
 
-Detailed setup and verification steps are in [Supabase setup](docs/SUPABASE_SETUP.md).
-Current remote verification notes are in [Supabase verification](docs/SUPABASE_VERIFICATION.md).
+## Engineering challenges
 
-## First Vercel Deployment
+| Challenge                                          | Implementation                                                                                                                                                                                                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Protect private data across accounts               | Server-side ownership checks, PostgreSQL RLS, and Storage policies enforce access. Protected `SECURITY DEFINER` RPCs run under a dedicated no-login role with narrow grants and no RLS bypass.                                                                     |
+| Preserve state across retries and concurrent edits | A unique owner/path constraint lets upload finalization reconcile duplicate requests to the existing photo. Database RPCs use transactions, revision checks, and attempt tokens for operations such as avatar changes, label edits, and classification completion. |
+| Recover when a photo delete spans two systems      | PostgreSQL commits a durable deletion record with the metadata change. Storage cleanup runs afterward and can be retried. An acknowledgment RPC checks for object metadata absence, and lifecycle guards prevent stale finalization from reviving a retired path.  |
 
-Set these Vercel environment variables before the first deployment:
+## Testing and CI
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- **Vitest:** 291 application tests passed for V1.0.
+- **PostgreSQL 17:** Regression suites cover migration behavior, authorization, and concurrency.
+- **Playwright:** Two smoke tests and three disposable-stack workflows cover sign-in and session handling, photo and album workflows, cross-account denial, and replay of a successful upload finalization request.
+- **GitHub Actions:** [Release CI passed for the deployed V1.0 commit](https://github.com/Ziyiiiii0718/Guineapig-valet/actions/runs/42877979133), including lint, type checks, PostgreSQL regressions, the production build, and browser tests. CI uses generated accounts and media with disposable services and has no deployment steps.
 
-Do not add a Supabase service-role key or database password to Vercel for the current app. The browser and server clients both use the client-safe Publishable key together with Supabase Auth cookies and RLS.
+The live demo also passed browser smoke checks for both reviewer accounts, including protected pages, care records, signed image rendering, cross-account and anonymous access denial, and the manual-review screen with AI unavailable. See [CI configuration](docs/CI.md), [database tests](tests/database/README.md), and [browser test setup](tests/e2e/README.md).
 
-After Vercel creates the deployment URL, add the deployed callback URL to Supabase Authentication redirect URLs:
+## Local development
 
-```text
-https://your-vercel-domain.vercel.app/auth/callback
-```
+Use Node.js 22 (CI pins 22.23.4) and pnpm 9.15.4.
 
-Before a public production launch, re-enable email confirmation and configure custom SMTP in Supabase Auth. The default shared Supabase email provider can hit rate limits during testing.
+1. Install dependencies with `pnpm install --frozen-lockfile`.
+2. Follow the [Supabase setup guide](docs/SUPABASE_SETUP.md) for an isolated development backend. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local`. Leave the AI variables unset for the web-only setup.
+3. Run `pnpm dev` and open `http://localhost:3000`.
 
-## Database Migration
+Run `pnpm test`, `pnpm lint:app`, and `pnpm typecheck` for application checks. The full database and browser suites require Docker. For optional local inference, use the [FastAPI setup](ai-service/README.md).
 
-The schema and private pet-avatar Storage setup live at:
+## Known limitations and documentation
 
-```text
-supabase/migrations/0001_initial_schema.sql
-supabase/migrations/0002_pet_avatar_storage.sql
-supabase/migrations/0003_user_photo_upload_storage.sql
-supabase/migrations/0004_photo_display_names.sql
-supabase/migrations/0005_private_photo_albums.sql
-supabase/migrations/0006_pet_weight_tracking.sql
-supabase/migrations/0007_private_pet_health_records.sql
-supabase/migrations/0008_ai_reference_photo_embeddings.sql
-```
+- The inference pipeline suggests identities at the image level. It does not locate individual animals, and its similarity scores are not calibrated probabilities.
+- Storage and PostgreSQL have separate transaction boundaries. Photo cleanup can be retried, but there is no background cleanup worker.
+- The demo is a reviewer-gated portfolio deployment with public registration disabled. Private datasets, release operations, and recovery procedures are outside the demo.
 
-They define profiles, pets, photos, reference photos, predictions, albums, album-photo relationships, weight records, health records, indexes, foreign keys, check constraints, Row Level Security policies, and private Storage bucket/policies for pet avatars and general user photos. Migration 0008 evolves the dormant reference table into a relationship with existing photos and adds embedding processing/model metadata. It is applied to the linked project, whose migration history is synchronized through 0008.
-
-## Photo Upload Limits
-
-The current private photo upload supports JPEG, PNG, WEBP, HEIC, and HEIF imports. Each file must be 10 MB or smaller, and each upload batch may contain up to 10 files. Uploaded photo objects are stored in the private `user-photos` bucket under an owner-scoped path like `<user-id>/<year>/<month>/<unique-file-name>`.
-
-HEIF is the container format; HEIC is the common HEIF image flavor produced by iPhones. Browsers do not reliably display raw HEIC/HEIF images, so PiggieVault dynamically loads a browser HEIC decoder only when needed, reads the original capture date before conversion when possible, converts the image to JPEG at about 0.9 quality in the browser, and uploads only that JPEG to the private `user-photos` bucket. The database preserves the original filename, while `mime_type`, `file_size`, dimensions, and Storage path describe the stored JPEG. Live Photo `.mov` video components are intentionally deferred and are not uploaded in this phase.
-
-Photo names are editable metadata. `display_name` stores an optional friendly name, `file_name` preserves the original upload name, and `storage_path` remains the stable private UUID object path. Gallery and Dashboard show the custom name when present, otherwise the original filename without its extension, otherwise `Untitled photo`.
-
-Albums are PostgreSQL metadata and join-table relationships, not Storage folders. A photo can appear in multiple albums without copying its private object. Albums sort by most recently updated; photos within an album sort by most recently added with a stable photo-ID tie-breaker. The earliest still-present membership supplies the automatic cover, and empty albums use a PiggieVault placeholder.
-
-Weight records store one canonical integer value in grams from 100–5000 g and a PostgreSQL `date` measurement day. Multiple same-day measurements are allowed and remain deterministically ordered. Latest change is calculated from the two newest measurements and is not a medical assessment.
-
-Health records store controlled categories, a required 120-character title, optional notes up to 4,000 characters, and a timezone-safe PostgreSQL calendar date. They are private record keeping only and do not provide diagnosis or medical recommendations.
-
-The private gallery renders signed image URLs for the current result set only. Gallery signed URLs are short-lived and are not stored in PostgreSQL. Timeline grouping uses a UTC display date: `taken_at` when present, otherwise `uploaded_at`, otherwise `created_at`.
-
-## Development Commands
-
-```bash
-pnpm dev
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
-pnpm format
-```
-
-## Testing
-
-Current tests cover:
-
-- Missing and complete environment-variable validation.
-- Auth form validation for email and password rules.
-- Pet profile validation, allowed sex values, optional fields, and future birth-date rejection.
-- Date-only pet age calculation for completed years and months.
-- Pet avatar file validation, fallback rendering, avatar storage-path ownership, and clickable pet-card route generation.
-- Photo upload file validation, HEIC/HEIF detection and mocked conversion, EXIF date parsing, Storage path ownership, and upload metadata validation.
-- Photo gallery display-date fallback, editable-name fallback and validation, sorting, month grouping, pagination, detail ID validation, path ownership, and metadata formatting.
-- Album validation, pagination, cover/empty-card rendering, authenticated ownership checks, multi-photo membership, cross-user rejection, safe membership removal, and delete-album isolation.
-- Weight validation boundaries, calendar-date stability, ordering, latest/previous summaries, mathematical differences, and owner-scoped Server Actions.
-- Health category/title/note/date validation, deterministic ordering, filtering, pagination, and owner-scoped create/edit/delete actions.
-- Reference-photo selection validation, duplicate/cross-owner rejection, add/remove/retry status behavior, malformed embedding responses, model metadata, and unavailable-service handling.
-- FastAPI health/auth/image/error/model-contract behavior using a mocked model boundary, so normal tests do not download large weights.
-
-Future tests should cover deeper server-action behavior and route behavior with configured Supabase credentials.
-
-## Known Limitations
-
-- Confirmed-account login requires completing email confirmation for a non-personal test user.
-- The initial database, pet-avatar Storage, and user-photo Storage migrations have been applied to the linked Supabase project.
-- Dashboard pet, photo, album, weight, and recent-health data are real; AI classification remains planned.
-- Pet profile avatars, private photos, albums, weight tracking, and health records are implemented. AI classification is not implemented yet.
-- Temporary Supabase Auth test users created during remote verification are not deleted because the app does not use a service-role key.
-- Production AI embedding is not available until the separate FastAPI service is deployed and server-only AI environment values are configured.
-- Final photo classification and the AI review queue are not implemented.
-
-## Security Notes
-
-- Passwords are handled by Supabase Auth, not by application tables.
-- The browser only receives the Supabase Project URL and client-safe Publishable key.
-- Publishable keys do not bypass RLS.
-- Secret or service-role credentials must remain server-only because they can bypass normal Row Level Security.
-- RLS policies are designed so users can only access rows where `auth.uid()` matches ownership.
-- Pet avatars are stored in a private Supabase Storage bucket under `<user-id>/<pet-id>/...` paths. Storage policies restrict authenticated users to their own top-level folder, and pages render temporary signed URLs.
-- General photos are stored in a separate private `user-photos` bucket under `<user-id>/<year>/<month>/...` paths. The database stores object paths and metadata, not permanent public URLs. Gallery and detail pages create temporary signed URLs only after querying the authenticated user's own rows.
-- Frontend filtering is not considered sufficient authorization.
-- Reference actions verify both pet and photo ownership, while composite foreign keys and RLS enforce the same owner relationship in PostgreSQL.
-- Next.js downloads an authorized Storage object and sends bytes—not a signed URL—to the AI service. The service accepts no arbitrary URL, stores no raw image, logs no image bytes, and has no Supabase service-role key.
-
-## Roadmap
-
-1. Repository foundation and authentication.
-2. Pet profile CRUD.
-3. Pet avatar storage.
-4. General photo upload and private storage.
-5. Photo gallery and timeline.
-6. Custom albums.
-7. Weight tracking.
-8. Health records.
-9. AI reference-photo pipeline.
-10. AI classification and review queue.
-11. Portfolio polish and deployment.
-
-## Documentation Links
-
-- [Project plan](docs/PROJECT_PLAN.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Database design](docs/DATABASE_DESIGN.md)
-- [Security model](docs/SECURITY_MODEL.md)
-- [Decision log](docs/DECISION_LOG.md)
-- [Interview index](docs/INTERVIEW_INDEX.md)
-- [Learning docs](docs/learning/README.md)
+[Architecture](docs/ARCHITECTURE.md) · [Database design](docs/DATABASE_DESIGN.md) · [Security model](docs/SECURITY_MODEL.md) · [ML reports](docs/ml-experiments/README.md) · [Release evidence](docs/RELEASE_PREPARATION.md)
