@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Fredoka, Noto_Sans_SC, Nunito } from "next/font/google";
+import { brandFonts } from "@/app/brand-fonts";
 import Link from "next/link";
-import "./globals.css";
+import "../globals.css";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { MainNav } from "@/components/main-nav";
 import { PageContainer } from "@/components/ui/page-container";
@@ -9,25 +9,7 @@ import { getPublicEnvStatus } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeDisplayName } from "@/lib/pets/profile-view";
 import { countPhotosNeedingReview } from "@/lib/ai/prediction-queries";
-import "./pets-desktop.css";
-
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  variable: "--font-fredoka",
-  display: "swap",
-});
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
-  display: "swap",
-});
-
-const notoSansSc = Noto_Sans_SC({
-  subsets: ["latin"],
-  variable: "--font-noto-sans-sc",
-  display: "swap",
-});
+import "../pets-desktop.css";
 
 export const metadata: Metadata = {
   title: "PiggieVault",
@@ -56,10 +38,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html
-      lang="en"
-      className={`${fredoka.variable} ${nunito.variable} ${notoSansSc.variable}`}
-    >
+    <html lang="en" className={brandFonts}>
       <body className={user ? "authenticated-app" : undefined}>
         <a
           href="#main-content"

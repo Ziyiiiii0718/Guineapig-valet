@@ -5,7 +5,7 @@ import {
   LandingPreview,
   LandingValue,
 } from "@/components/landing/landing-sections";
-import "./landing.css";
+import "../landing.css";
 import { ConfigNotice } from "@/components/config-notice";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";

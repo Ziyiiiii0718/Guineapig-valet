@@ -592,3 +592,9 @@ body:has(.landing-hero) > .app-footer .landing-footer {
     flex-direction: column;
   }
 }
+
+.landing-demo-support {
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

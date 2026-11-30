@@ -15,6 +15,10 @@ Browser
 
 The browser renders the landing, auth, and dashboard pages. Next.js handles route structure, server actions, server-side session checks, and UI rendering. Supabase Auth manages credentials and sessions. PostgreSQL stores application data and Row Level Security protects user-owned rows.
 
+## Guest demo
+
+The guest and site route groups use separate root layouts. The site layout retains existing session and authorization behavior. The proxy skips Supabase session processing for the exact `/demo` path and its descendants. The guest layout uses public images, static fixtures and local React state. See the [guest demo guide](GUEST_DEMO.md) for the route map, image handoff, and release procedure.
+
 ## Authentication Flow
 
 ```text
@@ -33,18 +37,18 @@ User submits credentials
 - `app/(auth)/login/page.tsx`: login form page.
 - `app/(auth)/register/page.tsx`: registration form page.
 - `app/dashboard/page.tsx`: protected dashboard placeholder.
-- `app/pets/page.tsx`: authenticated pet list.
-- `app/pets/new/page.tsx`: authenticated pet creation form.
-- `app/pets/[id]/page.tsx`: private pet detail page.
-- `app/pets/[id]/edit/page.tsx`: private pet editing form.
+- `app/(site)/pets/page.tsx`: authenticated pet list.
+- `app/(site)/pets/new/page.tsx`: authenticated pet creation form.
+- `app/(site)/pets/[id]/page.tsx`: private pet detail page.
+- `app/(site)/pets/[id]/edit/page.tsx`: private pet editing form.
 - `app/actions/auth.ts`: server actions for login, registration, logout.
 - `app/actions/pets.ts`: server actions for pet create, update, delete, avatar upload, avatar replacement, and avatar removal.
 - `app/actions/photos.ts`: server actions for signed photo-upload requests, metadata finalization, editable names, and deletion.
 - `app/actions/classification.ts`: owner-authorized analyze, retry, confirm, correction, Unknown, and skip actions.
-- `app/review/page.tsx`: authenticated human review queue with validated URL filters.
-- `app/photos/page.tsx`: authenticated private photo gallery with sorting, pagination, and timeline grouping.
-- `app/photos/[id]/page.tsx`: authenticated private photo detail page.
-- `app/photos/upload/page.tsx`: authenticated private photo upload page.
+- `app/(site)/review/page.tsx`: authenticated human review queue with validated URL filters.
+- `app/(site)/photos/page.tsx`: authenticated private photo gallery with sorting, pagination, and timeline grouping.
+- `app/(site)/photos/[id]/page.tsx`: authenticated private photo detail page.
+- `app/(site)/photos/upload/page.tsx`: authenticated private photo upload page.
 - `components/photos/delete-photo-form.tsx`: accessible confirmation dialog for permanent photo deletion.
 - `components/photos/photo-card.tsx`: signed-image gallery card component.
 - `components/photos/photo-name-editor.tsx`: compact accessible display-name editor for photo detail.
@@ -59,7 +63,7 @@ User submits credentials
 - `lib/ai/photo-classification.ts`: private-byte processing, reference loading, persistence, and retry orchestration.
 - `lib/ai/prediction-queries.ts`: owner-scoped prediction, queue, label, and Dashboard count reads.
 - `app/actions/albums.ts`: authenticated album metadata and membership mutations.
-- `app/albums/*`: private album overview, creation, detail, and photo-picker routes.
+- `app/(site)/albums/*`: private album overview, creation, detail, and photo-picker routes.
 - `components/albums/*`: album cards, forms, membership controls, and confirmation UI.
 - `lib/albums/queries.ts`: typed paginated album reads and authorized signed-image delivery.
 - `lib/albums/validation.ts`: album metadata, ID, and pagination validation.

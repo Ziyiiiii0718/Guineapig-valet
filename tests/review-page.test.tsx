@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import ReviewPage from "@/app/review/page";
-import Loading from "@/app/review/loading";
+import ReviewPage from "@/app/(site)/review/page";
+import Loading from "@/app/(site)/review/loading";
 const mocks = vi.hoisted(() => ({
   queue: vi.fn(),
   direct: vi.fn(),

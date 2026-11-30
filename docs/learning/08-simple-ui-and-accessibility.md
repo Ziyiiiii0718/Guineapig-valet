@@ -96,3 +96,17 @@ Checkpoint 2 adds the feature cards and connects the Features and Demo links to 
 Checkpoint 3 adds the product value and demo access sections. The preview links to the documented V1.0 demo entry point, where interactive access still requires a reviewer account. The product copy describes how configured inference suggests labels for human review, with the final labels stored separately. The editorial photo reuses the approved AI-generated asset.
 
 The public landing footer links to the reviewed development branch, published AI experiment notes, and the landing page’s demo information. It wraps on smaller screens and uses the existing site footer landmark.
+
+## V1.2 guest dashboard isolation
+
+The site and guest demo use separate App Router root layouts. The route groups are folder names, so existing URLs still resolve as before. The site layout owns the authenticated shell and session reads. The guest layout uses the shared brand and presentation components and renders only local examples. A regular page under the previous root layout would still run its session lookup.
+
+The request proxy exits before it constructs a Supabase client for `/demo` or a path under `/demo/`. Similar names, such as `/demolition`, continue through the existing proxy. All private route and action authorization still applies independently. Guest screenshots and browser tests use the approved local hero image and fictional pets. This checkpoint adds the shell and sample dashboard, with the interactive views reserved for later checkpoints.
+
+Checkpoint 2 adds static guest section and detail routes generated from the fictional Hazel and Pip fixtures. A single approved photo supplies the shared moment and two explicitly labeled crops. Albums, profiles, weight records, health notes, and precomputed AI examples link to that same sample library. The demo reuses the application weight chart and date formatters without importing write forms. The landing hero links to the account-free demo, and the Product Preview keeps the reviewer-gated option. The AI examples leave human decisions pending until Checkpoint 3.
+
+### Guest AI review
+
+The guest layout keeps temporary review decisions in React memory. Guest links keep that layout mounted, so visitors can open a photo and return to their decisions. Reloading clears the memory and starts a fresh review, as does the Reset reviews button.
+
+Each card presents its fixture suggestion separately from the human decision. Confirm accepts the suggested pets, Correct selects a fictional pet, and Unknown completes the review without assigning a pet. When an example abstains, Confirm is disabled. Skip keeps the example pending and the queue recommends unreviewed examples first. The guest UI uses precomputed predictions and public photos without calling a backend or persisting decisions.
