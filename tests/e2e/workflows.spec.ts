@@ -1,4 +1,5 @@
 import { test, expect, login } from "./fixtures.ts";
+import { readGuestFixtures } from "./guest.ts";
 import {
   createPet,
   upload,
@@ -19,6 +20,23 @@ test("synthetic login, session persistence and logout", async ({
   await expect(page).toHaveURL(/\/$/);
   await page.goto("/photos");
   await expect(page).toHaveURL(/\/login(?:\?|$)/);
+});
+
+test("signed-in visitors receive the same fixtures on all 14 isolated guest routes", async ({
+  page,
+  accounts,
+}) => {
+  const signedOutContent = await readGuestFixtures(page);
+  await login(page, accounts.a);
+  await expect(
+    page.getByRole("button", { name: "Log out", exact: true }),
+  ).toBeVisible();
+
+  expect(await readGuestFixtures(page)).toEqual(signedOutContent);
+  await page.goto("/dashboard");
+  await expect(
+    page.getByRole("button", { name: "Log out", exact: true }),
+  ).toBeVisible();
 });
 
 test("private library lifecycle preserves other photos and the other owner", async ({

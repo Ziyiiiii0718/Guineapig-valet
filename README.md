@@ -6,7 +6,7 @@
 
 [![Release CI](https://github.com/Ziyiiiii0718/Guineapig-valet/actions/workflows/ci.yml/badge.svg?branch=dev%2Fpiggievault-v1-finalization)](https://github.com/Ziyiiiii0718/Guineapig-valet/actions/runs/42877979133)
 
-> **Demo access:** The landing page is public. Interactive access requires reviewer credentials. The V1.0 portfolio deployment runs on Vercel against an isolated Supabase project with fictional pets, generated images, and synthetic accounts. AI inference is not deployed in the demo. Manual photo labeling is available.
+> **Demo access.** The V1.2 candidate adds an account-free **Explore Interactive Demo** entry on the landing page. It opens a sample library for Hazel and Pip, with pet profiles, photos, albums, care records, and precomputed AI examples. Review decisions clear on reload or reset. A separate reviewer sign-in uses owner-managed synthetic accounts on the isolated demo backend. See the [guest demo and release guide](docs/GUEST_DEMO.md).
 
 ## Product preview
 
@@ -79,6 +79,6 @@ Run `pnpm test`, `pnpm lint:app`, and `pnpm typecheck` for application checks. T
 
 - The inference pipeline suggests identities at the image level. It does not locate individual animals, and its similarity scores are not calibrated probabilities.
 - Storage and PostgreSQL have separate transaction boundaries. Photo cleanup can be retried, but there is no background cleanup worker.
-- The demo is a reviewer-gated portfolio deployment with public registration disabled. Private datasets, release operations, and recovery procedures are outside the demo.
+- The guest demo uses fictional data and performs no uploads or live inference. The separate signed-in reviewer environment has public registration disabled.
 
 [Architecture](docs/ARCHITECTURE.md) · [Database design](docs/DATABASE_DESIGN.md) · [Security model](docs/SECURITY_MODEL.md) · [ML reports](docs/ml-experiments/README.md) · [Release evidence](docs/RELEASE_PREPARATION.md)
