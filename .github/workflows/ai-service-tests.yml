@@ -1,0 +1,40 @@
+name: AI service tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest (ai-service)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ai-service/pyproject.toml
+
+      # The tests replace the OpenCLIP model with a fake, so the CPU-only
+      # PyTorch wheels are enough and avoid downloading the much larger CUDA build.
+      - name: Install CPU-only PyTorch
+        run: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install AI service with dev dependencies
+        run: python -m pip install -e './ai-service[dev]'
+
+      - name: Run pytest
+        run: pytest -c ai-service/pyproject.toml ai-service/tests
