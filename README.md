@@ -1,5 +1,7 @@
 # PiggieVault
 
+[![AI service tests](https://github.com/Ziyiiiii0718/Guineapig-valet/actions/workflows/ai-service-tests.yml/badge.svg)](https://github.com/Ziyiiiii0718/Guineapig-valet/actions/workflows/ai-service-tests.yml)
+
 PiggieVault is a portfolio-quality full-stack and AI project for private guinea pig photo albums and pet-care tracking. The current repository includes authenticated pet and care features plus the Phase 6 foundation for owner-scoped AI reference photos and private image embeddings.
 
 ## Live Demo

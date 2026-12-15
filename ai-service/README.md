@@ -39,6 +39,10 @@ mypy --config-file ai-service/pyproject.toml ai-service/ai_service
 pytest -c ai-service/pyproject.toml ai-service/tests
 ```
 
+GitHub Actions runs the pytest suite on every push and pull request
+(`.github/workflows/ai-service-tests.yml`). CI installs CPU-only PyTorch, because
+the tests never load real model weights.
+
 The tests replace the large model boundary with a deterministic fake. A real
 model smoke test is intentionally manual because it downloads sizeable model
 weights.
