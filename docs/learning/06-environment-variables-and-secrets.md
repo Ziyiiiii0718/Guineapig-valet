@@ -85,3 +85,13 @@ The [release verification workflow](../CI.md) does not receive staging or produc
 A fresh runner is a temporary test computer. Normal teardown removes only resources with generated test names; an always-run fallback handles test failures, and runner disposal bounds cleanup after an abrupt shutdown. The fallback deliberately refuses ordinary developer machines. No browser trace or raw log is uploaded: a small artifact reports only which checks passed or failed. This sacrifices some remote debugging detail to keep credentials and synthetic session material out of downloadable artifacts.
 
 CI permission settings control the workflow's GitHub token. They cannot switch off a separate Vercel Git integration; both deployment projects need an independently verified pre-push safeguard.
+
+## Recovery rehearsals use a separate private boundary
+
+The [local recovery harness](../../scripts/recovery/README.md) creates its own synthetic source and empty destination, restores the recorded 0009 architecture, and never accepts a hosted URL or production credential. It is separate from browser E2E: the E2E runner applies the final schema and must not be repurposed to restore private production data.
+
+Encryption and integrity answer different questions. The recovery archive uses AES-256-GCM so its SQL, object bytes and manifest are confidential and tampering is rejected before plaintext is released. SHA-256 checks also detect incomplete or altered individual files. The rehearsal key lives only in memory; real backup execution would require a separately reviewed key-recovery procedure and encrypted temporary/container storage. An ignored directory alone is not encryption.
+
+Storage metadata is not the photo itself. The rehearsal exports object bytes separately and checks restored bytes, ownership and bucket privacy. Auth data, application data and migration history are exported without overlapping imports. Managed platform roles and regenerated Storage internals need explicit compatibility checks; a successful synthetic restore does not authorize a hosted restore, certify a production write freeze, or prove recovery of platform encryption keys.
+
+Local network intent also needs verification. The recovery CLI originally published ports on all interfaces despite a loopback network default. A per-run launcher now requests explicit loopback bindings, and the harness checks Docker's actual bindings for every container before creating fixtures. It refuses wildcard IPv4/IPv6 exposure rather than treating the intended configuration as proof. The pinned CLI needs a host-reachable database for bootstrap; no production endpoint is accepted.

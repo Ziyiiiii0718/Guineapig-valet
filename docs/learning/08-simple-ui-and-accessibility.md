@@ -86,3 +86,13 @@ The Phase 1A UI is intentionally simple but not careless. It uses centralized de
 - Empty state: UI shown when no data exists.
 - Design token: named style value such as a color, radius, or shadow.
 - Component: reusable UI building block.
+
+## Public landing page redesign
+
+Checkpoint 1 gives signed-out visitors a dedicated navbar and photo hero. The landing stylesheet uses the existing color and font tokens, and the shared layout keeps rendering the familiar app shell for signed-in visitors and other routes. The approved AI-generated hero is stored as a local JPEG, and CSS shapes the image without affecting its alternative text. Until Checkpoint 2 adds the on-page Product Preview, Explore Demo and the Demo nav link lead to the repository's product preview.
+
+Checkpoint 2 adds the feature cards and connects the Features and Demo links to their sections on the landing page. Product Preview imports the same synthetic-data dashboard capture used in the README. A full-size link makes the original screenshot available on smaller screens. The preview explains that AI photo inference is disabled in the hosted demo, while the feature card describes the implemented human-review workflow.
+
+Checkpoint 3 adds the product value and demo access sections. The preview links to the documented V1.0 demo entry point, where interactive access still requires a reviewer account. The product copy describes how configured inference suggests labels for human review, with the final labels stored separately. The editorial photo reuses the approved AI-generated asset.
+
+The public landing footer links to the reviewed development branch, published AI experiment notes, and the landing page’s demo information. It wraps on smaller screens and uses the existing site footer landmark.
